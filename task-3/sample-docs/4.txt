@@ -1,0 +1,11 @@
+REPUBLIC OF INDIA
+PASSPORT
+Type:P   Surname:Singh
+Given Names: Rajesh Kumar
+Nationality INDIAN
+Date of Birth 15/08/1986   Sex M
+Place of Birth MUMBAI
+Date of Issue 10/01/2020
+Date of Expiry 09/01/2030
+Passport No J1234567
+Place of Issue MUMBAI

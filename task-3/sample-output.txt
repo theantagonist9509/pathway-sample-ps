@@ -1,0 +1,59 @@
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 2.webp (Type: dl)
+Extracted Data: {'number': 'MH20 20190003251', 'name': 'JONH WICK', 'sdw_of': 'SHARAD GOSAVI', 'dob': '04-10-1998', 'address': 'Babra, Phulambri, Aurangabad, MH', 'valid_till': '06/02/2039'}
+Verification Results: {'number': 'Invalid', 'name': 'Valid', 'sdw_of': 'Valid', 'dob': 'Valid', 'address': 'Valid', 'valid_till': 'Valid'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 1.png (Type: aadhaar)
+Extracted Data: {'number': '1234 5678 9012', 'name': 'RAJESH KUMAR SINGH', 'gender': 'MALE', 'dob': '20-06-1986', 'address': '123 Main Street Mumbai Maharashtra India PIN:400001'}
+Verification Results: {'number': 'Valid', 'name': 'Valid', 'dob': 'Valid', 'gender': 'Valid', 'address': 'Valid'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 3.txt (Type: pan)
+Extracted Data: {'number': 'ABCDE1234F', 'name': 'RAJESH K SINGH', 'fathers_name': 'Walter White', 'dob': '15-08-1986'}
+Verification Results: {'number': 'Valid', 'name': 'Valid', 'fathers_name': 'Valid', 'dob': 'Valid'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 4.txt (Type: passport)
+Extracted Data: {'number': 'J1234567', 'surname': 'Singh', 'given_names': 'Rajesh Kumar', 'dob': '15/08/1986', 'sex': 'M', 'place_of_birth': 'MUMBAI'}
+Verification Results: {'number': 'Valid', 'surname': 'Valid', 'given_names': 'Valid', 'dob': 'Valid', 'sex': 'Valid', 'place_of_birth': 'Valid'}
+
+[1;34mCROSS VERIFICATION MISMATCHES:[0m
+'name' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: JONH WICK
+
+Cluster 2:
+  sample-docs/1.png: RAJESH KUMAR SINGH
+  sample-docs/3.txt: RAJESH K SINGH
+  sample-docs/4.txt: Rajesh Kumar Singh
+
+
+'dob' has discrepancies across 3 clusters:
+Cluster 1:
+  sample-docs/2.webp: 10/04/1998
+
+Cluster 2:
+  sample-docs/1.png: 20/06/1986
+
+Cluster 3:
+  sample-docs/3.txt: 15/08/1986
+  sample-docs/4.txt: 15/08/1986
+
+
+'fathers_name' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: SHARAD GOSAVI
+
+Cluster 2:
+  sample-docs/3.txt: Walter White
+
+
+'address' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: Babra, Phulambri, Aurangabad, MH
+
+Cluster 2:
+  sample-docs/1.png: 123 Main Street Mumbai Maharashtra India PIN:400001
+
+

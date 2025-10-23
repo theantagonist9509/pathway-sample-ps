@@ -1,0 +1,254 @@
+[1;31mLLM PROMPT:[0m
+Classify this document as one of: aadhaar, pan (permanent account number), passport, dl (driving licence). Respond with ONLY the type name (one of aadhaar, pan, passport, dl) in lowercase, NOTHING else.
+
+Content:
+THE UNION OF INDIA
+MAHARASHTRA STATE MOTOR DRIVING LICENCE
+
+DL No :MH20 20190003251 DOI : 07-02-2019 Ns
+sees’ Valid Till : 06-02-2039 (NT) 06-02-2022 (TR) Tt
+07-02-2019 Bay
+
+AUTHORISATION TO DRIVE FOLLOWING CLASS
+OF VEHICLES THROUGHOUT INDIA
+
+COV DOI
+LMV-TR 07-02-2019
+MCWG 07-02-2019
+
+DOB : 04-10-1998 BG:
+Name  : JONH WICK
+S/D/W of: SHARAD GOSAVI
+Add :
+Babra
+Phulambri,Aurangabad,MH
+
+PIN :431151 Soe Aa
+
+Signature & ID of Signature/Thumb
+Issuing Authority: MH20 Impression of Holder
+
+@
+
+
+[1;31mLLM RESPONSE:[0m
+dl
+
+[1;31mLLM PROMPT:[0m
+Extract attribute values from the content. Interpret attribute names in the content flexibly (e.g., 'number' could be 'No' or '<document type> No'). Use exact values from the content; do not modify them. Set missing attributes to None. Return a Python dict with only the following attribute names as keys, e.g., {'number': 'AB1234567890', 'name': '...', 'sdw_of': '...', 'dob': '01-01-2000', 'address': '...', 'valid_till': '01/01/2040'}. Return ONLY the Python dict, NOTHING else.
+
+Content:
+THE UNION OF INDIA
+MAHARASHTRA STATE MOTOR DRIVING LICENCE
+
+DL No :MH20 20190003251 DOI : 07-02-2019 Ns
+sees’ Valid Till : 06-02-2039 (NT) 06-02-2022 (TR) Tt
+07-02-2019 Bay
+
+AUTHORISATION TO DRIVE FOLLOWING CLASS
+OF VEHICLES THROUGHOUT INDIA
+
+COV DOI
+LMV-TR 07-02-2019
+MCWG 07-02-2019
+
+DOB : 04-10-1998 BG:
+Name  : JONH WICK
+S/D/W of: SHARAD GOSAVI
+Add :
+Babra
+Phulambri,Aurangabad,MH
+
+PIN :431151 Soe Aa
+
+Signature & ID of Signature/Thumb
+Issuing Authority: MH20 Impression of Holder
+
+@
+
+
+[1;31mLLM RESPONSE:[0m
+{'number': 'MH20 20190003251', 'name': 'JONH WICK', 'sdw_of': 'SHARAD GOSAVI', 'dob': '04-10-1998', 'address': 'Babra, Phulambri, Aurangabad, MH', 'valid_till': '06/02/2039'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 2.webp (Type: dl)
+Extracted Data: {'number': 'MH20 20190003251', 'name': 'JONH WICK', 'sdw_of': 'SHARAD GOSAVI', 'dob': '04-10-1998', 'address': 'Babra, Phulambri, Aurangabad, MH', 'valid_till': '06/02/2039'}
+Verification Results: {'number': 'Invalid', 'name': 'Valid', 'sdw_of': 'Valid', 'dob': 'Valid', 'address': 'Valid', 'valid_till': 'Valid'}
+
+[1;31mLLM PROMPT:[0m
+Classify this document as one of: aadhaar, pan (permanent account number), passport, dl (driving licence). Respond with ONLY the type name (one of aadhaar, pan, passport, dl) in lowercase, NOTHING else.
+
+Content:
+E~
+IAN.
+GOVERNMENT OF INDIA
+
+RAJESH KUMAR SINGH
+MALE
+20-06-1986
+
+1234 5678 9012
+
+Address: 123 Main Street Mumbai Maharashtra
+India PIN:400001
+
+MY AADHAAR
+
+
+
+[1;31mLLM RESPONSE:[0m
+aadhaar
+
+[1;31mLLM PROMPT:[0m
+Extract attribute values from the content. Interpret attribute names in the content flexibly (e.g., 'number' could be 'No' or '<document type> No'). Use exact values from the content; do not modify them. Set missing attributes to None. Return a Python dict with only the following attribute names as keys, e.g., {'number': '1234 5678 9012', 'name': '...', 'dob': '01-01-2000', 'gender': 'MALE', 'address': '...'}. Return ONLY the Python dict, NOTHING else.
+
+Content:
+E~
+IAN.
+GOVERNMENT OF INDIA
+
+RAJESH KUMAR SINGH
+MALE
+20-06-1986
+
+1234 5678 9012
+
+Address: 123 Main Street Mumbai Maharashtra
+India PIN:400001
+
+MY AADHAAR
+
+
+
+[1;31mLLM RESPONSE:[0m
+{'number': '1234 5678 9012', 'name': 'RAJESH KUMAR SINGH', 'gender': 'MALE', 'dob': '20-06-1986', 'address': '123 Main Street Mumbai Maharashtra India PIN:400001'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 1.png (Type: aadhaar)
+Extracted Data: {'number': '1234 5678 9012', 'name': 'RAJESH KUMAR SINGH', 'gender': 'MALE', 'dob': '20-06-1986', 'address': '123 Main Street Mumbai Maharashtra India PIN:400001'}
+Verification Results: {'number': 'Valid', 'name': 'Valid', 'dob': 'Valid', 'gender': 'Valid', 'address': 'Valid'}
+
+[1;31mLLM PROMPT:[0m
+Classify this document as one of: aadhaar, pan (permanent account number), passport, dl (driving licence). Respond with ONLY the type name (one of aadhaar, pan, passport, dl) in lowercase, NOTHING else.
+
+Content:
+Permanent Account Number
+CARD
+ABCDE1234F
+RAJESH K SINGH
+Father's Name: Walter White
+Date of Birth
+15-08-1986
+Signature
+INCOME TAX DEPARTMENT GOVT OF INDIA
+
+[1;31mLLM RESPONSE:[0m
+pan
+
+[1;31mLLM PROMPT:[0m
+Extract attribute values from the content. Interpret attribute names in the content flexibly (e.g., 'number' could be 'No' or '<document type> No'). Use exact values from the content; do not modify them. Set missing attributes to None. Return a Python dict with only the following attribute names as keys, e.g., {'number': 'ABCDE1234F', 'name': '...', 'fathers_name': '...', 'dob': '01-01-2000'}. Return ONLY the Python dict, NOTHING else.
+
+Content:
+Permanent Account Number
+CARD
+ABCDE1234F
+RAJESH K SINGH
+Father's Name: Walter White
+Date of Birth
+15-08-1986
+Signature
+INCOME TAX DEPARTMENT GOVT OF INDIA
+
+[1;31mLLM RESPONSE:[0m
+{'number': 'ABCDE1234F', 'name': 'RAJESH K SINGH', 'fathers_name': 'Walter White', 'dob': '15-08-1986'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 3.txt (Type: pan)
+Extracted Data: {'number': 'ABCDE1234F', 'name': 'RAJESH K SINGH', 'fathers_name': 'Walter White', 'dob': '15-08-1986'}
+Verification Results: {'number': 'Valid', 'name': 'Valid', 'fathers_name': 'Valid', 'dob': 'Valid'}
+
+[1;31mLLM PROMPT:[0m
+Classify this document as one of: aadhaar, pan (permanent account number), passport, dl (driving licence). Respond with ONLY the type name (one of aadhaar, pan, passport, dl) in lowercase, NOTHING else.
+
+Content:
+REPUBLIC OF INDIA
+PASSPORT
+Type:P   Surname:Singh
+Given Names: Rajesh Kumar
+Nationality INDIAN
+Date of Birth 15/08/1986   Sex M
+Place of Birth MUMBAI
+Date of Issue 10/01/2020
+Date of Expiry 09/01/2030
+Passport No J1234567
+Place of Issue MUMBAI
+
+[1;31mLLM RESPONSE:[0m
+passport
+
+[1;31mLLM PROMPT:[0m
+Extract attribute values from the content. Interpret attribute names in the content flexibly (e.g., 'number' could be 'No' or '<document type> No'). Use exact values from the content; do not modify them. Set missing attributes to None. Return a Python dict with only the following attribute names as keys, e.g., {'number': 'A1234567', 'surname': '...', 'given_names': '...', 'dob': '01/01/2000', 'sex': 'M', 'place_of_birth': '...'}. Return ONLY the Python dict, NOTHING else.
+
+Content:
+REPUBLIC OF INDIA
+PASSPORT
+Type:P   Surname:Singh
+Given Names: Rajesh Kumar
+Nationality INDIAN
+Date of Birth 15/08/1986   Sex M
+Place of Birth MUMBAI
+Date of Issue 10/01/2020
+Date of Expiry 09/01/2030
+Passport No J1234567
+Place of Issue MUMBAI
+
+[1;31mLLM RESPONSE:[0m
+{'number': 'J1234567', 'surname': 'Singh', 'given_names': 'Rajesh Kumar', 'dob': '15/08/1986', 'sex': 'M', 'place_of_birth': 'MUMBAI'}
+
+[1;32mSELF VERIFICATION RESULT:[0m
+Processing 4.txt (Type: passport)
+Extracted Data: {'number': 'J1234567', 'surname': 'Singh', 'given_names': 'Rajesh Kumar', 'dob': '15/08/1986', 'sex': 'M', 'place_of_birth': 'MUMBAI'}
+Verification Results: {'number': 'Valid', 'surname': 'Valid', 'given_names': 'Valid', 'dob': 'Valid', 'sex': 'Valid', 'place_of_birth': 'Valid'}
+
+[1;33mCROSS VERIFICATION CANDIDATES:[0m
+{'name': [{'path': 'sample-docs/2.webp', 'value': 'JONH WICK'}, {'path': 'sample-docs/1.png', 'value': 'RAJESH KUMAR SINGH'}, {'path': 'sample-docs/3.txt', 'value': 'RAJESH K SINGH'}, {'path': 'sample-docs/4.txt', 'value': 'Rajesh Kumar Singh'}], 'dob': [{'path': 'sample-docs/2.webp', 'value': '10/04/1998'}, {'path': 'sample-docs/1.png', 'value': '20/06/1986'}, {'path': 'sample-docs/3.txt', 'value': '15/08/1986'}, {'path': 'sample-docs/4.txt', 'value': '15/08/1986'}], 'gender': [{'path': 'sample-docs/1.png', 'value': 'MALE'}, {'path': 'sample-docs/4.txt', 'value': 'MALE'}], 'fathers_name': [{'path': 'sample-docs/2.webp', 'value': 'SHARAD GOSAVI'}, {'path': 'sample-docs/3.txt', 'value': 'Walter White'}], 'address': [{'path': 'sample-docs/2.webp', 'value': 'Babra, Phulambri, Aurangabad, MH'}, {'path': 'sample-docs/1.png', 'value': '123 Main Street Mumbai Maharashtra India PIN:400001'}]}
+
+[1;34mCROSS VERIFICATION MISMATCHES:[0m
+'name' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: JONH WICK
+
+Cluster 2:
+  sample-docs/1.png: RAJESH KUMAR SINGH
+  sample-docs/3.txt: RAJESH K SINGH
+  sample-docs/4.txt: Rajesh Kumar Singh
+
+
+'dob' has discrepancies across 3 clusters:
+Cluster 1:
+  sample-docs/2.webp: 10/04/1998
+
+Cluster 2:
+  sample-docs/1.png: 20/06/1986
+
+Cluster 3:
+  sample-docs/3.txt: 15/08/1986
+  sample-docs/4.txt: 15/08/1986
+
+
+'fathers_name' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: SHARAD GOSAVI
+
+Cluster 2:
+  sample-docs/3.txt: Walter White
+
+
+'address' has discrepancies across 2 clusters:
+Cluster 1:
+  sample-docs/2.webp: Babra, Phulambri, Aurangabad, MH
+
+Cluster 2:
+  sample-docs/1.png: 123 Main Street Mumbai Maharashtra India PIN:400001
+
+
